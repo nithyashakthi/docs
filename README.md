@@ -60,3 +60,33 @@
   ### Payment completeness
 
 One order (`bfbd0f9bdef84302105ad712db648a6c`) has no matching payment record. This order is retained in the order-level analysis. Payment data is joined using a LEFT JOIN, and missing payment values remain NULL rather than being replaced with zero.
+
+
+## Validation
+
+The star schema was validated using BigQuery.
+
+### Table row counts
+
+| Table | Rows |
+|---|---:|
+| dim_date | 852 |
+| dim_customer | 99,441 |
+| dim_seller | 3,095 |
+| dim_product | 32,951 |
+| fact_orders | 99,441 |
+| fact_order_items | 112,650 |
+
+### Data quality checks
+
+- `fact_orders` contains 99,441 rows and 99,441 unique order IDs, with no duplicate orders.
+- `fact_order_items` contains 112,650 unique order items.
+- Total item price and freight values match the corresponding raw `order_items` table totals.
+- 555 order items across 494 orders have missing geographical distances because some customer or seller coordinates are unavailable.
+- The four investigated ZIP prefixes (18243, 78131, 83252, 95130) account for only one missing-distance item on the customer side and none on the seller side.
+- Distance statistics: minimum 0 km, median approximately 431.59 km, and maximum approximately 3,579.35 km.
+- No calculated item distances exceed 4,500 km.
+
+### Validation conclusion
+
+All six star schema tables passed their expected row-count checks. Financial totals were preserved during the transformations, and missing geographical coordinates were retained as NULL rather than being artificially filled.
