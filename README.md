@@ -56,3 +56,7 @@
 ## 10. Revenue Interpretation
 - Describe revenue associated with late orders as revenue exposed or associated with late deliveries.
 - Do not describe it as actual financial loss without evidence of refunds, cancellations, or lost sales.
+
+  ### Payment completeness
+
+One order (`bfbd0f9bdef84302105ad712db648a6c`) has no matching payment record. This order is retained in the order-level analysis. Payment data is joined using a LEFT JOIN, and missing payment values remain NULL rather than being replaced with zero.
