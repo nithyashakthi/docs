@@ -90,3 +90,42 @@ The star schema was validated using BigQuery.
 ### Validation conclusion
 
 All six star schema tables passed their expected row-count checks. Financial totals were preserved during the transformations, and missing geographical coordinates were retained as NULL rather than being artificially filled.
+
+## Business Analysis & Key Findings
+
+The analysis uses delivered orders with a recorded actual delivery date. Revenue represents product item prices, excluding freight.
+
+### 1. Monthly Business Trends
+- Revenue increased from R$111.8K in January 2017 to R$838.6K in August 2018.
+- November 2017 recorded the highest monthly revenue at R$987.6K.
+- The late-delivery rate peaked at 18.96% in March 2018.
+- Average delivery time improved to 7.29 days by August 2018.
+
+### 2. State-wise Delivery Performance
+- MA recorded the highest late-delivery rate at 17.43% among states with at least 500 delivered orders.
+- PA had the longest average delivery time at 23.32 days.
+- RJ had 12,350 delivered orders and a 12.11% late-delivery rate.
+
+### 3. Delivery Performance & Customer Satisfaction
+- Late orders had an average review score of 2.27, compared with 4.29 for on-time orders.
+- 62.42% of reviewed late orders received scores of 1 or 2, compared with 9.27% of reviewed on-time orders.
+- Late orders represented R$985.9K, or 7.46% of delivered product revenue.
+
+### 4. Delivery Delay Impact
+- Orders delivered more than 7 days early had an average review score of 4.32.
+- Orders delivered 1–3 days late averaged 3.29.
+- Orders delivered 4–7 days late averaged 2.10.
+- Orders delivered more than 7 days late averaged only 1.70.
+
+### 5. Seller Performance
+- The highest-ranked seller had a late-delivery rate of 32.56%.
+- Multiple sellers with at least 30 delivered orders had late rates above 20%.
+- These sellers are potential candidates for further fulfillment and shipping investigation.
+
+### 6. Product Category Performance
+- Health & beauty was the highest-revenue category at R$1.23M.
+- Watches & gifts ranked second at R$1.17M.
+- Bed & bath table had the highest low-review share among the top 10 categories at 16.03%.
+
+### Overall Business Conclusion
+Delivery delays are strongly associated with lower customer satisfaction. The analysis identifies states, sellers, and product categories that warrant further investigation, while monthly trends show that delivery performance improved toward the end of the study period.
